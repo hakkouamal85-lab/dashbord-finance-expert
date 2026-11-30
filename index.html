@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.sheetjs.com 'sha256-6EAltc8FiGba81HHXzsTkKRq3qyDR9uAfKVUjzPl9dU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fil d'Atlas Textile · Créances clients</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* ===== Design system (une seule fois) ===== */
+:root{--bg:#0a0a24;--glass:rgba(0,10,46,.58);--edge:rgba(148,170,255,.28);--tx:#fff;--tx2:#c8d2ff;--pri:#000a2e;--acc:#94aaff;
+--ok:#2dffa4;--wa:#ffc633;--ko:#ff5a78;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--r:24px;--r2:16px;--sh:0 16px 48px rgba(0,0,0,.5);
+--t-title:40px;--t-sub:24px;--t-big:56px;--t-txt:16px;--t-cap:13px;--serif:'Cinzel',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#0a0a24}body{margin:0;color:var(--tx);font:var(--t-txt)/1.5 var(--sans);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 50% 45%,#10103a 0%,var(--bg) 62%,#05051a 100%) fixed;min-height:100vh}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#app{position:relative;z-index:1;display:grid;grid-template-columns:288px 1fr;gap:var(--s3);padding:var(--s3);max-width:1760px;margin:auto}
+.glass,.card,#side{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--sh);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+#side{position:sticky;top:var(--s3);height:calc(100vh - 48px);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);overflow:auto}
+.brand b{display:block;font:700 var(--t-sub)/1.2 var(--serif);letter-spacing:.04em}.brand span{color:var(--tx2);font-size:var(--t-cap)}
+#nav{display:flex;flex-direction:column;gap:var(--s1)}
+#nav button{display:flex;align-items:center;gap:12px;background:none;border:1px solid transparent;color:var(--tx2);font:500 var(--t-txt) var(--sans);padding:12px var(--s2);border-radius:var(--r2);cursor:pointer;text-align:left;transition:.2s}
+#nav button:hover{background:rgba(148,170,255,.12);color:#fff}
+#nav button[aria-current=page]{background:rgba(148,170,255,.2);border-color:var(--acc);color:#fff;box-shadow:0 0 24px rgba(148,170,255,.35)}
+#nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#sync{border-top:1px solid var(--edge);padding-top:var(--s2);display:flex;flex-direction:column;gap:12px;font-size:var(--t-cap)}
+.row{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.sw{width:44px;height:24px;border-radius:12px;border:1px solid var(--edge);background:#4a5075;position:relative;cursor:pointer;padding:0;transition:background .2s}
+.sw i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true] i{transform:translateX(20px)}
+.pill{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.07);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:#8a90b5;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pu 2s infinite}.dot.read{background:#4db8ff}.dot.warn{background:var(--wa)}.dot.err{background:var(--ko)}
+@keyframes pu{50%{opacity:.4}}
+.inf{color:var(--tx2);margin:0}.btns{display:flex;flex-direction:column;gap:8px}
+.btn{font:600 14px var(--sans);padding:10px 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:.2s}
+.btn:hover{background:rgba(148,170,255,.25)}.btn.pri{background:var(--acc);color:var(--pri);border-color:var(--acc)}.btn.pri:hover{box-shadow:0 0 22px var(--acc)}
+.lnk{background:none;border:0;color:var(--tx2);text-decoration:underline;cursor:pointer;font:var(--t-cap) var(--sans);align-self:flex-start;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+h1{font:700 var(--t-title)/1.1 var(--serif);margin:0;letter-spacing:.03em}.sub{color:var(--tx2);margin:4px 0 0;font-size:var(--t-txt)}
+.grid{display:grid;gap:var(--s3)}.k4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1.5fr}.g2b{grid-template-columns:1fr 1fr}
+.card{padding:var(--s3);min-width:0;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 22px 56px rgba(0,0,0,.6),0 0 30px rgba(148,170,255,.18)}
+.cap{color:var(--tx2);font-size:var(--t-cap);font-weight:500}.big{font:700 var(--t-big)/1.1 var(--serif);margin:var(--s1) 0}.unit{font:500 var(--t-txt) var(--sans);color:var(--tx2)}
+.st{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:var(--t-cap)}.st.ok{color:var(--ok)}.st.wa{color:var(--wa)}.st.ko{color:var(--ko)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;transition:width .8s}
+.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--acc),0 0 44px var(--acc)}}
+h2{font:700 var(--t-sub)/1.2 var(--serif);margin:0 0 var(--s1)}.ch{width:100%}
+.att{display:flex;flex-direction:column;gap:var(--s2)}.att div{display:flex;gap:12px;align-items:flex-start}.att .ic{font-weight:700}
+.sk{height:140px;border-radius:var(--r);background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.14),rgba(255,255,255,.05));background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
+.drop{border:2px dashed var(--acc);border-radius:var(--r);padding:var(--s4);text-align:center;display:flex;flex-direction:column;gap:var(--s2);align-items:center}
+#toasts{position:fixed;right:var(--s3);bottom:var(--s3);z-index:9;display:flex;flex-direction:column;gap:var(--s1);max-width:min(420px,calc(100vw - 32px))}
+.toast{background:var(--pri);border:1px solid var(--acc);border-radius:var(--r2);padding:12px var(--s2);box-shadow:var(--sh);font-size:14px}.toast.e{border-color:var(--ko)}
+dialog{background:var(--pri);color:#fff;border:1px solid var(--acc);border-radius:var(--r);padding:var(--s3);max-width:400px}dialog::backdrop{background:rgba(0,0,0,.6)}dialog .btns{flex-direction:row;justify-content:flex-end;margin-top:var(--s2)}
+.ch svg{display:block}.tip{position:fixed;z-index:20;pointer-events:none;background:var(--pri);border:1px solid var(--acc);border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:var(--sh)}
+@media(max-width:1100px){.k4{grid-template-columns:1fr 1fr}.g2,.g2b{grid-template-columns:1fr}}
+@media(max-width:768px){:root{--t-title:28px;--t-big:44px}#app{grid-template-columns:1fr;padding:var(--s2);padding-bottom:96px}
+#side{position:static;height:auto;padding:12px var(--s2);border-radius:var(--r2)}.brand,#sync .btns,#clr,#note{display:none}#sync{border:0;padding:0;gap:6px;flex-direction:row;flex-wrap:wrap;align-items:center}
+#nav{position:fixed;left:8px;right:8px;bottom:8px;z-index:8;flex-direction:row;background:var(--pri);border:1px solid var(--edge);border-radius:var(--r2);padding:6px;gap:4px}
+#nav button{flex:1;flex-direction:column;gap:2px;padding:8px 2px;font-size:11px;text-align:center}}
+@media(max-width:600px){.k4{grid-template-columns:1fr}.card{padding:var(--s2)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+<aside id="side"><div class="brand"><b>Fil d'Atlas</b><span>Textile · Pilotage des créances</span></div>
+<nav id="nav" aria-label="Vues"></nav>
+<section id="sync" aria-label="Synchronisation">
+<div class="row"><span id="swl">Synchronisation</span><button id="sw" class="sw" role="switch" aria-checked="true" aria-labelledby="swl"><i></i></button></div>
+<div class="pill"><span id="dot" class="dot"></span><span id="stx">Démarrage…</span></div>
+<button id="recon" class="btn" hidden>Reconnecter</button>
+<p class="inf" id="inf"></p>
+<div class="btns"><button id="bc" class="btn pri">Connecter mon fichier Excel</button><button id="bi" class="btn">Importer un fichier</button></div>
+<p class="inf" id="note"></p>
+<button id="clr" class="lnk">Effacer mes données</button>
+</section></aside>
+<main id="main" tabindex="-1"></main></div>
+<div id="tip" class="tip" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<input id="inp" type="file" hidden accept=".xlsx,.xlsm,.xls,.csv">
+<dialog id="dlg"><p>Effacer la préférence de synchronisation et la connexion au fichier ? Le fichier Excel lui-même n'est jamais modifié.</p><div class="btns"><button id="dno" class="btn">Annuler</button><button id="dyes" class="btn pri">Effacer</button></div></dialog>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
+<script>
+'use strict';
+/* ===== 1. Configuration ===== */
+// Anti-clickjacking : contenu masqué si la page est dans un cadre
+try{if(window.top!==window.self)document.documentElement.style.display='none'}catch(e){document.documentElement.style.display='none'}
+const FORMAT_ATTENDU={
+ onglets:{data:['data','factures'],accueil:['accueil']},
+ colonnes:{ // clé interne : nom officiel + synonymes (normalisés : minuscules, sans accents)
+  bu:{n:'BU',s:['bu','business unit']},client:{n:'Client',s:['client']},
+  num:{n:'N° de facture',s:['n° de facture','no de facture','numero de facture','n de facture']},
+  date:{n:'Date de facture',s:['date de facture','date facture']},ttc:{n:'Montant TTC',s:['montant ttc','ttc']},
+  ech:{n:"Date d'échéance",s:["date d'echeance",'echeance']},enc:{n:'Montant encaissé',s:['montant encaisse','encaisse']},
+  solde:{n:'Solde restant dû',s:['solde restant du','solde']},etat:{n:'État à la clôture',s:['etat a la cloture','etat']},
+  ret:{n:'Jours de retard',s:['jours de retard','retard (j)','retard']}},
+ optionnelles:{ville:['ville']}};
+const BUS=[{n:'Global',s:'Global',k:null,i:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'},
+ {n:'Filature & Tissage',s:'Filature',k:'filature & tissage',i:'M4 20V8l6 4V8l6 4V4h4v16z'},
+ {n:'Confection & Prêt-à-porter',s:'Confection',k:'confection & pret-a-porter',i:'M8 3l4 3 4-3 4 4-3 3v11H7V10L4 7z'},
+ {n:'Linge de maison & Export',s:'Linge',k:'linge de maison & export',i:'M3 10h18v10H3zM3 10l3-6h12l3 6'}];
+const VILLES={'fes':[-5,34.03],'tanger':[-5.8,35.77],'tetouan':[-5.37,35.57],'el jadida':[-8.5,33.23],'nador':[-2.93,35.17],'beni mellal':[-6.35,32.34],'sale':[-6.8,34.05],'azrou':[-5.22,33.43],'casablanca':[-7.59,33.57],'marrakech':[-8,31.63],'rabat':[-6.85,34.02],'kenitra':[-6.58,34.26],'agadir':[-9.6,30.43],'safi':[-9.24,32.3],'essaouira':[-9.77,31.51],'oujda':[-1.91,34.68],'dakhla':[-15.93,23.68],'tanger med':[-5.5,35.89],'laayoune':[-13.2,27.15],'meknes':[-5.55,33.89],'tan-tan':[-11.1,28.44]};
+const CONTOUR=[[-5.35,35.92],[-4.4,35.2],[-3,35.4],[-2.2,35.1],[-1.9,35.1],[-1.75,34.7],[-1.7,33.6],[-1.5,32.7],[-1.2,32.1],[-2.5,32],[-3.4,31.1],[-5,30],[-6.5,29.5],[-8.7,28.7],[-8.67,27.67],[-8.67,26],[-12,26],[-12,23.45],[-13.1,22.7],[-13,21.4],[-17,21.33],[-17.1,20.77],[-16.9,21.5],[-16.3,23],[-15.9,23.8],[-15,25],[-14.4,26.2],[-13.4,27.1],[-12.9,27.95],[-11.1,28.45],[-10.2,29.4],[-9.65,30.4],[-9.8,31.5],[-9.25,32.3],[-8.5,33.25],[-7.6,33.6],[-6.85,34],[-6.6,34.4],[-6.15,35.2],[-5.9,35.8],[-5.35,35.92]];
+const MAX_O=10*1024*1024,MAX_L=50000,JOURS=365,CIBLE=60,BAD=new Set(['__proto__','constructor','prototype']);
+const ST={ok:['ok','✓','Conforme'],wa:['wa','▲','À surveiller'],ko:['ko','✕','Critique']};
+class Err extends Error{}
+const $=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const S={view:0,sync:true,data:null,hash:'',handle:null,mode:'',name:'',last:0,st:'',lm:0,sz:0,b:false,busy:false,lastErr:'',kv:{}};
+
+/* ===== 2. Sécurité & utilitaires ===== */
+const norm=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const mad=v=>nf(v/1e6,2)+' M MAD',kmad=v=>nf(v/1e3,1)+' k MAD';
+function num(v){if(typeof v==='number')return v;if(v==null||v==='')return null;let s=String(v).trim(),neg=/^\(.*\)$/.test(s),pc=/%$/.test(s);
+ s=s.replace(/[()%\s\u00a0\u202f]/g,'');if(/,\d{1,2}$/.test(s)&&!/\.\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');
+ let n=parseFloat(s);if(!Number.isFinite(n))return null;if(pc)n/=100;return neg?-n:n}
+function dt(v){let t;if(v instanceof Date)t=Math.round(v.getTime()/864e5);else if(typeof v==='number')t=Math.round(v-25569);
+ else if(typeof v==='string'){let m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)t=Math.round(Date.UTC(+m[3],m[2]-1,+m[1])/864e5);else if(m=v.match(/^(\d{4})-(\d{2})-(\d{2})/))t=Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5)}
+ return t==null||isNaN(t)?null:new Date(t*864e5+432e5)}
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return String(s.length)+s.slice(-64)}}
+
+/* ===== 3. Lecture des données ===== */
+function parse(buf,csv){
+ let wb;try{if(csv){let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}wb=XLSX.read(t,{type:'string',cellDates:true})}
+  else wb=XLSX.read(buf,{type:'array',cellDates:true,cellFormula:false,bookVBA:false})}catch(e){throw new Err("Ce fichier n'est pas un classeur Excel ou CSV valide.")}
+ const C=FORMAT_ATTENDU.colonnes,grid=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});
+ let tab=null,g=null,hi=-1,tabName='Data';
+ const order=[...wb.SheetNames].sort((a,b)=>FORMAT_ATTENDU.onglets.data.includes(norm(b))-FORMAT_ATTENDU.onglets.data.includes(norm(a)));
+ for(const n of order){const gg=grid(n);if(gg.length>MAX_L)throw new Err('Fichier refusé : 50 000 lignes maximum.');
+  for(let i=0;i<Math.min(10,gg.length);i++){const ns=gg[i].map(norm);if(ns.some(x=>C.ttc.s.includes(x))&&ns.some(x=>C.client.s.includes(x))){tab=n;g=gg;hi=i;break}}if(tab)break}
+ if(hi<0)throw new Err(`Colonne « ${C.ttc.n} » introuvable dans l'onglet « ${tabName} ».`);
+ tabName=tab;const m1=new Map(),m2=new Map();
+ g[hi].forEach((v,c)=>{if(v==null)return;const k=norm(v);if(BAD.has(k))return;if(!m1.has(k))m1.set(k,c);else if(!m2.has(k))m2.set(k,c)});
+ const find=s=>{for(const k of s)if(m1.has(k))return m1.get(k);return -1},ci={};
+ for(const k in C){ci[k]=find(C[k].s);if(ci[k]<0)throw new Err(`Colonne « ${C[k].n} » introuvable dans l'onglet « ${tabName} ».`)}
+ let errs=0,nofx=0;const val=x=>{if(typeof x==='string'&&/^#(N\/A|DIV\/0!|REF!|VALUE!|NAME\?|NUM!|NULL!)/.test(x)){errs++;return null}return x};
+ const rows=[];
+ for(let i=hi+1;i<g.length;i++){const r=g[i];const client=String(val(r[ci.client])||'').trim(),nu=String(val(r[ci.num])||'').trim();
+  if(!client||!nu||/^total/i.test(client))continue;
+  const o={bu:String(val(r[ci.bu])||'').trim(),client,num:nu,date:dt(val(r[ci.date])),ttc:num(val(r[ci.ttc])),ech:dt(val(r[ci.ech])),enc:num(val(r[ci.enc]))||0,solde:num(val(r[ci.solde])),etat:norm(val(r[ci.etat])),ret:num(val(r[ci.ret]))||0};
+  if(o.ttc==null||o.solde==null||!o.etat){nofx++;continue}rows.push(o)}
+ if(nofx&&!rows.length)throw new Err("Ouvrez le fichier dans Excel et enregistrez-le pour calculer les formules.");
+ if(!rows.length)throw new Err(`Aucune facture trouvée dans l'onglet « ${tabName} ».`);
+ const ville=new Map(),c2=m2.get('client'),cv=find(FORMAT_ATTENDU.optionnelles.ville);
+ if(c2!=null&&cv>=0)for(let i=hi+1;i<g.length;i++){const n=norm(g[i][c2]),v=g[i][cv];if(n&&v)ville.set(n,String(v).trim())}
+ let close=null;const an=wb.SheetNames.find(n=>FORMAT_ATTENDU.onglets.accueil.includes(norm(n)));
+ if(an)for(const r of grid(an)){const c=r.findIndex(x=>norm(x)==='date de cloture');if(c>=0){close=dt(r.slice(c+1).find(x=>x!=null));break}}
+ if(!close)close=dt(new Date());
+ return{rows,close,ville,errs,nofx}}
+
+/* ===== 4. Calculs (une fonction = un calcul) ===== */
+const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+const caTTC=a=>sum(a,r=>r.ttc),encours=a=>sum(a,r=>r.solde),nonEchu=a=>sum(a.filter(r=>r.etat==='non echue'),r=>r.solde);
+const dso=a=>encours(a)/caTTC(a)*JOURS,bestDso=a=>nonEchu(a)/caTTC(a)*JOURS,retardMoyen=a=>dso(a)-bestDso(a);
+const recouvrement=(a,close)=>{const e=a.filter(r=>r.ech&&r.ech<=close);return sum(e,r=>r.enc)/sum(e,r=>r.ttc)};
+const sur90=a=>sum(a.filter(r=>r.ret>90),r=>r.solde);
+const lowBad=(v,g,r)=>v<=g?'ok':v<=r?'wa':'ko',highGood=(v,g,r)=>v>=g?'ok':v>=r?'wa':'ko';
+function clients(a,encTot){const m=new Map();a.forEach(r=>{if(!m.has(r.client))m.set(r.client,[]);m.get(r.client).push(r)});
+ return[...m].map(([nom,x])=>{const d=dso(x),e=encours(x);return{nom,ca:caTTC(x),enc:e,dso:d,impact:e/encTot*d/CIBLE*100}})}
+function mensuel(a){const m=new Map();a.forEach(r=>{if(!r.date)return;const k=r.date.getUTCFullYear()*100+r.date.getUTCMonth();if(!m.has(k))m.set(k,[]);m.get(k).push(r)});
+ const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+ return[...m].sort((x,y)=>x[0]-y[0]).map(([k,x])=>[M[k%100]+' '+String(Math.floor(k/100)).slice(2),sum(x,r=>r.solde)/sum(x,r=>r.ttc)*30])}
+function parVille(a,vm){const m=new Map();a.forEach(r=>{const v=vm.get(norm(r.client));if(v)m.set(v,(m.get(v)||0)+r.ttc)});return[...m]}
+function attention(a,cl,close){const d=dso(a),k=[],e=encours(a),imm=Math.max(0,e-CIBLE/JOURS*caTTC(a)),top=[...cl].sort((x,y)=>y.impact-x.impact)[0],p=sur90(a),pp=p/e;
+ k.push([lowBad(d,60,90),`DSO de ${nf(d)} j pour une cible de ${CIBLE} j : ${mad(imm)} de trésorerie immobilisée au-delà de la cible.`]);
+ if(top)k.push([top.impact>8?'ko':top.impact>5?'wa':'ok',`${top.nom} pèse le plus sur le DSO : ${nf(top.dso,0)} j, encours de ${mad(top.enc)}, indice d'impact ${nf(top.impact)}.`]);
+ k.push([lowBad(pp,.05,.15),`Créances de plus de 90 j : ${mad(p)}, soit ${nf(pp*100)} % de l'encours${pp>.05?' : relancer ou provisionner en priorité.':'.'}`]);return k}
+
+/* ===== 5. Affichage ===== */
+const main=$('main');
+function setSt(k,msg){S.st=k;$('dot').className='dot '+k;$('stx').textContent=msg;$('recon').hidden=k!=='warn'}
+function info(){const m={direct:'Direct',enligne:'En ligne',import:'Import'}[S.mode]||'—';
+ $('inf').textContent=S.name?`${S.name} · ${new Date(S.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} · mode ${m}`:'Aucun fichier chargé';
+ $('inf').title=S.mode==='enligne'?"GitHub peut mettre jusqu'à 10 minutes pour publier une nouvelle version du fichier.":''}
+function toast(t,e){const x=h('div','toast'+(e?' e':''),t);$('toasts').append(x);setTimeout(()=>x.remove(),6000)}
+function icon(d){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);s.append(p);return s}
+function nav(){const n=$('nav');n.textContent='';BUS.forEach((b,i)=>{const x=h('button');x.append(icon(b.i),h('span','',innerWidth<=768?b.s:b.n));if(i===S.view)x.setAttribute('aria-current','page');x.onclick=()=>{S.view=i;nav();render()};n.append(x)})}
+function kpi(o,key){const e=h('article','card');e.title=o.tip;const st=ST[o.s];e.append(h('div','cap',o.t));const v=h('div','big'),n=h('span');n.dataset.v=o.v;n.dataset.f=o.f;n.textContent=o.fmt(o.v);v.append(n,h('span','unit',' '+o.u));e.append(v);
+ const s=h('div','st '+st[0]);s.append(h('span','',st[1]),h('span','',o.w||st[2]));e.append(s);const b=h('div','bar'),f=h('i');f.style.width=Math.max(2,Math.min(100,o.p*100))+'%';f.style.background=`var(--${st[0]})`;b.append(f);e.append(b);
+ const prev=S.kv[key];if(prev!=null&&Math.abs(prev-o.v)>1e-9)e.classList.add('flash');S.kv[key]=o.v;return e}
+function box(t,hh,cls){const c=h('section','card '+(cls||''));if(t)c.append(h('h2','',t));const d=h('div','ch');d.style.height=hh+'px';c.append(d);return[c,d]}
+/* ===== Graphiques : SVG natif, sans bibliothèque ===== */
+const NS='http://www.w3.org/2000/svg',T=$('tip');
+function sv(t,a,p,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.append(e);return e}
+function tip(e,t){e.setAttribute('tabindex','0');e.setAttribute('aria-label',t);e.addEventListener('pointermove',v=>{T.textContent=t;T.hidden=false;T.style.left=Math.min(v.clientX+14,innerWidth-220)+'px';T.style.top=v.clientY+14+'px'});e.addEventListener('pointerleave',()=>{T.hidden=true});
+ e.addEventListener('focus',()=>{T.textContent=t;T.hidden=false;const b=e.getBoundingClientRect();T.style.left=Math.max(8,b.left)+'px';T.style.top=b.bottom+8+'px'});e.addEventListener('blur',()=>{T.hidden=true})}
+const pol=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+function canvas(el,w,hh){const s=sv('svg',{viewBox:`0 0 ${w} ${hh}`,width:'100%',height:'100%',role:'img',preserveAspectRatio:'xMidYMid meet'});el.append(s);return s}
+const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawGauge(el,v,col,lab){const s=canvas(el,400,330),cx=200,cy=175,r=140,A=150,sw=240;
+ const arc=(a1,a2)=>{const p=pol(cx,cy,r,a1),q=pol(cx,cy,r,a2);return `M${p[0]} ${p[1]}A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${q[0]} ${q[1]}`};
+ sv('path',{d:arc(A,A+sw),fill:'none',stroke:'rgba(255,255,255,.12)','stroke-width':22,'stroke-linecap':'round'},s);
+ const pr=sv('path',{d:arc(A,A+sw),fill:'none',stroke:col,'stroke-width':22,'stroke-linecap':'round',pathLength:100,'stroke-dasharray':rm()?`${Math.max(.5,v)} 100`:'0 100',style:`filter:drop-shadow(0 0 10px ${col});transition:stroke-dasharray 1s ease-out`},s);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>pr.setAttribute('stroke-dasharray',`${Math.max(.5,v)} 100`)));
+ const t1=pol(cx,cy,r-20,A+sw*.9),t2=pol(cx,cy,r+20,A+sw*.9);sv('line',{x1:t1[0],y1:t1[1],x2:t2[0],y2:t2[1],stroke:'#fff','stroke-width':2},s);
+ sv('text',{x:cx,y:cy+16,'text-anchor':'middle','font-size':58,'font-weight':700,'font-family':'Cinzel,serif',fill:'#fff'},s,nf(v)+' %');
+ sv('text',{x:cx,y:cy+52,'text-anchor':'middle','font-size':14,fill:'#c8d2ff'},s,lab)}
+function drawRadar(el,it,k,mx,nm){const s=canvas(el,520,420),cx=260,cy=215,R=125,n=it.length,ang=i=>-90+360*i/n;
+ for(let l=1;l<=4;l++)sv('polygon',{points:it.map((_,i)=>pol(cx,cy,R*l/4,ang(i)).join(',')).join(' '),fill:'none',stroke:'rgba(148,170,255,.28)'},s);
+ it.forEach((x,i)=>{const p=pol(cx,cy,R,ang(i)),q=pol(cx,cy,R+16,ang(i)),c=Math.cos(ang(i)*Math.PI/180);sv('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:'rgba(148,170,255,.28)'},s);
+  sv('text',{x:q[0],y:q[1]+4,'text-anchor':c>.3?'start':c<-.3?'end':'middle','font-size':12,fill:'#c8d2ff'},s,x.nom.length>18?x.nom.slice(0,17)+'…':x.nom)});
+ const pts=it.map((x,i)=>pol(cx,cy,R*Math.max(.02,x[k]/mx),ang(i)));
+ sv('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:'rgba(148,170,255,.35)',stroke:'#94aaff','stroke-width':3,'stroke-linejoin':'round',style:'filter:drop-shadow(0 0 8px #94aaff)'},s);
+ pts.forEach((p,i)=>tip(sv('circle',{cx:p[0],cy:p[1],r:6,fill:'#fff',stroke:'#94aaff','stroke-width':2},s),`${it[i].nom} : ${nf(it[i][k])} ${nm}`))}
+function drawArea(el,mo){const W=560,Hh=400,L=52,Rr=24,Tp=24,B=44,s=canvas(el,W,Hh),ym=Math.max(75,...mo.map(x=>x[1]))*1.1,X=i=>L+(mo.length>1?i*(W-L-Rr)/(mo.length-1):(W-L-Rr)/2),Y=v=>Tp+(Hh-Tp-B)*(1-v/ym);
+ const g=sv('linearGradient',{id:'ga',x1:0,y1:0,x2:0,y2:1},sv('defs',{},s));sv('stop',{offset:'0','stop-color':'#94aaff','stop-opacity':.6},g);sv('stop',{offset:'1','stop-color':'#94aaff','stop-opacity':0},g);
+ for(let i=0;i<=4;i++){const v=ym*i/4;sv('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:'rgba(255,255,255,.1)'},s);sv('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#c8d2ff'},s,nf(v,0))}
+ mo.forEach((m,i)=>sv('text',{x:X(i),y:Hh-16,'text-anchor':'middle','font-size':12,fill:'#c8d2ff'},s,m[0]));
+ if(mo.length>1){let d=`M${X(0)} ${Y(mo[0][1])}`;for(let i=1;i<mo.length;i++){const q=(X(i-1)+X(i))/2;d+=`C${q} ${Y(mo[i-1][1])} ${q} ${Y(mo[i][1])} ${X(i)} ${Y(mo[i][1])}`}
+  sv('path',{d:d+`L${X(mo.length-1)} ${Y(0)}L${X(0)} ${Y(0)}Z`,fill:'url(#ga)'},s);sv('path',{d,fill:'none',stroke:'#94aaff','stroke-width':3,'stroke-linecap':'round',style:'filter:drop-shadow(0 0 6px #94aaff)'},s)}
+ sv('line',{x1:L,x2:W-Rr,y1:Y(CIBLE),y2:Y(CIBLE),stroke:'#ffc633','stroke-dasharray':'6 5','stroke-width':1.5},s);sv('text',{x:W-Rr,y:Y(CIBLE)-6,'text-anchor':'end','font-size':12,fill:'#ffc633'},s,'Cible 60 j');
+ mo.forEach((m,i)=>tip(sv('circle',{cx:X(i),cy:Y(m[1]),r:6,fill:'#fff',stroke:'#94aaff','stroke-width':2},s),`${m[0]} : ${nf(m[1])} j`))}
+function drawMap(el,vs,mx){const s=canvas(el,460,500),P=c=>[(c[0]+17.3)*26.4+16,(36.1-c[1])*30+14];
+ sv('polygon',{points:CONTOUR.map(c=>P(c).join(',')).join(' '),fill:'rgba(148,170,255,.14)',stroke:'#94aaff','stroke-width':1.6,'stroke-linejoin':'round',style:'filter:drop-shadow(0 0 10px rgba(148,170,255,.6))'},s);
+ vs.forEach((x,i)=>{const p=P(x.c),r=4+9*Math.sqrt(x.v/mx);
+  if(i<5&&!rm()){const a=sv('circle',{cx:p[0],cy:p[1],r,fill:'none',stroke:'#94aaff'},s);sv('animate',{attributeName:'r',from:r,to:r+16,dur:'2s',repeatCount:'indefinite'},a);sv('animate',{attributeName:'opacity',from:.8,to:0,dur:'2s',repeatCount:'indefinite'},a)}
+  tip(sv('circle',{cx:p[0],cy:p[1],r,fill:'#94aaff','fill-opacity':.85,stroke:'#fff','stroke-width':1.5},s),`${x.name} : ${kmad(x.v)}`);
+  if(i<5){const L=p[0]>340;sv('text',{x:L?p[0]-r-5:p[0]+r+5,y:p[1]+4,'text-anchor':L?'end':'start','font-size':12,fill:'#fff',style:'paint-order:stroke;stroke:#0a0a24;stroke-width:3px'},s,x.name)}});
+ if(!vs.length)sv('text',{x:230,y:250,'text-anchor':'middle',fill:'#c8d2ff'},s,'Aucune ville dans le fichier')}
+function render(){const sy=scrollY;T.hidden=true;main.textContent='';
+ if(!S.data){const c=h('section','card drop');c.append(h('h1','','Fil d\'Atlas Textile'),h('p','sub',S.err||'Connectez votre fichier Excel (donnees.xlsx) pour afficher le tableau de bord.'));
+  const b=h('button','btn pri',S.err?'Réessayer':'Connecter mon fichier Excel');b.onclick=S.err?boot:connect;c.append(b,h('p','cap','ou glissez-déposez le fichier dans cette page'));main.append(c);return}
+ const D=S.data,bu=BUS[S.view],all=D.rows,a=bu.k?all.filter(r=>norm(r.bu)===bu.k):all,K=D.close;
+ const hd=h('header');hd.append(h('h1','',bu.n),h('p','sub',`Fil d'Atlas Textile · clôture au ${K.toLocaleDateString('fr-FR',{timeZone:'UTC'})} · 12 mois glissants · MAD`));main.append(hd);
+ if(!a.length){main.append(h('section','card',"Aucune facture pour cette Business Unit dans le fichier."));return}
+ const d=dso(a),ad=retardMoyen(a),rc=recouvrement(a,K),o9=sur90(a),en=encours(a),e0=encours(all),p9=o9/en,k=S.view+'-';
+ const g=h('div','grid k4');g.append(
+  kpi({t:'DSO',v:d,f:'j',fmt:v=>nf(v),u:'j',s:lowBad(d,60,90),p:d/120,tip:'DSO = encours ÷ CA TTC des 12 mois × 365 jours. Cible 60 j, alerte rouge au-delà de 90 j.'},k+'d'),
+  kpi({t:'Retard moyen',v:ad,f:'j',fmt:v=>nf(v),u:'j',s:lowBad(ad,10,20),p:ad/60,tip:'Retard moyen (ADD) = DSO − Best Possible DSO (encours non échu ÷ CA × 365). Vert ≤ 10 j, rouge > 20 j.'},k+'a'),
+  kpi({t:'Créances > 90 j',v:p9,f:'p',fmt:v=>nf(v*100),u:'%',s:lowBad(p9,.05,.15),w:ST[lowBad(p9,.05,.15)][2]+' · '+mad(o9),p:p9/.3,tip:'Créances > 90 j = soldes en retard de plus de 90 jours ÷ encours total. Vert ≤ 5 %, rouge > 15 %.'},k+'o'),
+  kpi({t:'Encours clients',v:en,f:'m',fmt:v=>nf(v/1e6,2),u:'M MAD',s:'wa',w:nf(en/e0*100,0)+' % de l\'encours global',p:en/e0,tip:'Encours = somme des soldes restant dus à la clôture.'},k+'e'));main.append(g);
+ const [c1,d1]=box('Taux de recouvrement',380),[c2,d2]=box('Chiffre d\'affaires TTC par ville',380),r2=h('div','grid g2');r2.append(c1,c2);main.append(r2);
+ const cl=clients(a,e0),at=attention(a,cl,K),att=h('section','card att');att.append(h('h2','','Points d\'attention'));
+ at.forEach(([s,t])=>{const x=h('div'),i=h('span','ic '+ST[s][0],ST[s][1]);i.style.color=`var(--${ST[s][0]})`;x.append(i,h('span','',t));att.append(x)});
+ const rad=bu.k?[...cl].sort((x,y)=>y.impact-x.impact).slice(0,8):[...cl].sort((x,y)=>y.dso-x.dso).slice(0,6),rk=bu.k?'impact':'dso';
+ const [c3,d3]=box(bu.k?"Indice d'impact par client":'Dispatch du DSO · clients les plus en retard',400);
+ if(bu.k){const [c4,d4]=box('Tendance du DSO · par mois de facturation',400),r3=h('div','grid g2b');r3.append(c4,c3);main.append(r3,att);
+  drawArea(d4,mensuel(a))}
+ else{const r3=h('div','grid g2b');r3.append(c3,att);main.append(r3)}
+ const mx=Math.max(...rad.map(x=>x[rk]),1)*1.1,col={ok:'#2dffa4',wa:'#ffc633',ko:'#ff5a78'}[highGood(rc,.9,.8)];
+ drawRadar(d3,rad,rk,mx,bu.k?"(indice)":'j');drawGauge(d1,+(rc*100).toFixed(2),col,'Cible ≥ 90 % · '+ST[highGood(rc,.9,.8)][2]);
+ const vs=parVille(a,D.ville).map(([n,v])=>({name:n,v,c:VILLES[norm(n)]})).filter(x=>x.c).sort((x,y)=>y.v-x.v);drawMap(d2,vs,Math.max(...vs.map(x=>x.v),1));
+ document.querySelectorAll('[data-v]').forEach(el=>{const to=+el.dataset.v,f={j:v=>nf(v),p:v=>nf(v*100),m:v=>nf(v/1e6,2)}[el.dataset.f],t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const st=x=>{const q=Math.min(1,(x-t0)/700);el.textContent=f(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+ scrollTo(0,sy)}
+addEventListener('resize',nav);
+
+/* ===== 6. Synchronisation ===== */
+async function readFileObj(f){const ext=(f.name.split('.').pop()||'').toLowerCase();
+ if(!['xlsx','xlsm','xls','csv'].includes(ext))throw new Err('Format refusé : utilisez un fichier .xlsx, .xls ou .csv.');
+ if(f.size>MAX_O)throw new Err('Fichier refusé : 10 Mo maximum.');
+ let b;for(let i=0;i<4;i++){try{b=await f.arrayBuffer();break}catch(e){if(i===3)throw e;await sleep(330)}}
+ return parse(b,ext==='csv')}
+async function ingest(m,mode,name){const hs=await sha(JSON.stringify([m.rows,+m.close]));S.mode=mode;S.name=name;S.last=Date.now();
+ if(hs===S.hash){info();if(S.st!=='ok')setSt('ok','Synchronisé');return}
+ const old=S.data;S.data=m;S.hash=hs;S.err='';let ch=0,ad=0;
+ if(old){const o=new Map(old.rows.map(r=>[r.num,JSON.stringify(r)]));m.rows.forEach(r=>{if(!o.has(r.num))ad++;else if(o.get(r.num)!==JSON.stringify(r))ch++})}
+ render();info();setSt('ok','Synchronisé');
+ if(old)toast(`Données mises à jour à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',' h ')} : ${ch} ligne(s) modifiée(s), ${ad} ajoutée(s)`);
+ if(m.errs)toast(`${m.errs} cellule(s) en erreur ignorée(s).`,true)}
+function fail(e){const msg=e instanceof Err?e.message:'Fichier illisible : dernières données conservées.';
+ if(!S.data)S.err=msg,render();setSt('err',msg);if(msg!==S.lastErr)toast(msg+(S.data?' Les dernières données valides sont conservées.':''),true);S.lastErr=msg}
+async function load(f,mode){try{const m=await readFileObj(f);S.lastErr='';await ingest(m,mode,f.name)}catch(e){fail(e)}}
+async function loadB(){const r=await fetch('donnees.xlsx',{cache:'no-cache'});if(!r.ok)throw new Error('absent');await load(new File([await r.blob()],'donnees.xlsx'),'enligne')}
+async function poll(){if(!S.sync||S.busy)return;S.busy=true;try{
+ if(S.handle){try{const f=await S.handle.getFile();
+  if(f.lastModified!==S.lm||f.size!==S.sz){setSt('read','Lecture en cours…');await sleep(700);const g=await S.handle.getFile();
+   if(g.lastModified===f.lastModified&&g.size===f.size){S.lm=g.lastModified;S.sz=g.size;await load(g,'direct')}}
+  else if(S.st!=='ok'&&S.st!=='err')setSt('ok','Synchronisé')}catch(e){setSt('warn','Reconnexion nécessaire')}}
+ else if(S.b){try{await loadB()}catch(e){setSt('warn','Reconnexion nécessaire')}}}finally{S.busy=false}}
+function schedule(){clearTimeout(S.tm);const ms=S.handle?2000:S.b?(/^(localhost|127\.|\[::1)/.test(location.hostname)?3000:60000):0;if(!ms)return;S.tm=setTimeout(async()=>{await poll();schedule()},ms)}
+const idb=(m,v)=>new Promise((res,rej)=>{const q=indexedDB.open('atlas',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>rej();q.onsuccess=()=>{const t=q.result.transaction('k','readwrite').objectStore('k'),r=m==='get'?t.get('h'):m==='put'?t.put(v,'h'):t.clear();r.onsuccess=()=>res(r.result);r.onerror=()=>rej()}});
+async function startA(hd){S.handle=hd;S.b=false;const f=await hd.getFile();S.lm=f.lastModified;S.sz=f.size;await load(f,'direct');schedule()}
+async function connect(){if(!window.showOpenFilePicker){$('inp').click();return}
+ try{const[hd]=await showOpenFilePicker({multiple:false,types:[{description:'Classeur Excel ou CSV',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx'],'application/vnd.ms-excel.sheet.macroEnabled.12':['.xlsm'],'application/vnd.ms-excel':['.xls'],'text/csv':['.csv']}}]});
+  try{await idb('put',hd)}catch(e){}await startA(hd)}catch(e){}}
+async function recon(){if(S.handle){try{if(await S.handle.requestPermission({mode:'read'})==='granted'){await startA(S.handle);return}}catch(e){}}connect()}
+async function boot(){S.err='';main.textContent='';const s=h('div','grid k4');for(let i=0;i<4;i++)s.append(h('div','sk'));main.append(s);
+ try{const hd=await idb('get');if(hd){S.handle=hd;if(await hd.queryPermission({mode:'read'})==='granted'){await startA(hd);return}setSt('warn','Reconnexion nécessaire')}}catch(e){S.handle=null}
+ if(/^https?:/.test(location.protocol)){try{await loadB();S.b=true;schedule();return}catch(e){}}
+ if(!S.data){render();if(S.st!=='warn')setSt('pause','En pause')}}
+function setSync(v){S.sync=v;$('sw').setAttribute('aria-checked',v);try{localStorage.setItem('atlas.sync',v?'1':'0')}catch(e){}
+ if(v){setSt('read','Lecture en cours…');poll().then(()=>{if(S.st==='read')setSt(S.data?'ok':'pause',S.data?'Synchronisé':'En pause')});schedule()}else{clearTimeout(S.tm);setSt('pause','En pause')}}
+
+/* ===== 7. Démarrage ===== */
+(function(){const c=$('sky'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,K=['174,246,207','95,230,160','234,255,242'];let W,H,st=[],m={x:-1e4,y:-1e4,a:0,on:0,t:0};
+ function size(){const d=devicePixelRatio||1;W=c.width=innerWidth*d;H=c.height=innerHeight*d;const n=Math.round(innerWidth*innerHeight/5500);st=[];for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:(.5+Math.pow(Math.random(),2.2)*2.3)*d,p:Math.random()*6.28,c:K[i%3],b:.6+Math.random()*.6})}
+ size();addEventListener('resize',size);addEventListener('mousemove',e=>{const d=devicePixelRatio||1;m.x=e.clientX*d;m.y=e.clientY*d;m.on=1;m.t=performance.now()});addEventListener('mouseout',()=>m.on=0);
+ function f(t){x.clearRect(0,0,W,H);const d=devicePixelRatio||1,R=220*d;m.a+=((m.on&&t-m.t<3000?1:0)-m.a)*.06;const sy=(scrollY*.12*d)%H;
+  for(const s of st){let px=s.x,py=(s.y-sy+H)%H;if(m.a>.01){const dx=px-m.x,dy=py-m.y,q=Math.hypot(dx,dy);if(q<R){const k=(1-q/R)*70*d*m.a/(q||1);px+=dx*k;py+=dy*k}}
+   const al=Math.min(1,s.b*(rm?.8:.55+.45*Math.sin(t/1000*1.6+s.p)));x.fillStyle=`rgba(${s.c},${al*.18})`;x.beginPath();x.arc(px,py,s.r*3,0,6.283);x.fill();x.fillStyle=`rgba(${s.c},${al})`;x.beginPath();x.arc(px,py,s.r,0,6.283);x.fill()}
+  if(!rm)requestAnimationFrame(f)}
+ requestAnimationFrame(f)})();
+nav();
+try{S.sync=localStorage.getItem('atlas.sync')!=='0'}catch(e){}$('sw').setAttribute('aria-checked',S.sync);
+$('sw').onclick=()=>setSync(!S.sync);$('bc').onclick=connect;$('bi').onclick=()=>$('inp').click();$('recon').onclick=recon;
+$('inp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;S.handle=null;S.b=false;clearTimeout(S.tm);await load(f,'import');setSt(S.data?'pause':'err',S.data?'Import effectué : rien ne se met à jour tout seul':S.err)};
+if(!window.showOpenFilePicker)$('note').textContent='Le suivi en direct fonctionne avec Chrome ou Edge sur ordinateur. Ici, importez à nouveau le fichier après chaque modification.';
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',async e=>{e.preventDefault();const it=e.dataTransfer.items&&e.dataTransfer.items[0];if(!it)return;
+ try{if(it.getAsFileSystemHandle){const hd=await it.getAsFileSystemHandle();if(hd&&hd.kind==='file'){try{await idb('put',hd)}catch(x){}await startA(hd);return}}}catch(x){}
+ const f=e.dataTransfer.files[0];if(f){S.handle=null;S.b=false;await load(f,'import')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+setInterval(()=>{if(S.st==='ok'&&S.sync&&S.last)$('stx').textContent='Synchronisé · mis à jour il y a '+Math.round((Date.now()-S.last)/1000)+' s'},1000);
+$('clr').onclick=()=>$('dlg').showModal();$('dno').onclick=()=>$('dlg').close();
+$('dyes').onclick=async()=>{$('dlg').close();try{localStorage.clear();await idb('clear')}catch(e){}clearTimeout(S.tm);S.handle=null;S.b=false;S.data=null;S.hash='';S.name='';S.kv={};info();setSt('pause','En pause');render();toast('Données locales effacées.')};
+info();boot();
+</script></body></html>
